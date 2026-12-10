@@ -1,0 +1,94 @@
+import java.util.ArrayList;
+
+public class HangmanGame {
+    private String secretWord;
+    private ArrayList<String> guessedLetters;
+    private int wrongCount;
+    private int maxWrong;
+
+
+    public HangmanGame(String secretWord) {
+        if (secretWord == null || secretWord.length() == 0 || !secretWord.matches("[a-zA-Z]+")) {
+            this.secretWord = "java";
+        } else {
+            this.secretWord = secretWord.toLowerCase();
+        }
+        this.guessedLetters = new ArrayList<>();
+        this.wrongCount = 0;
+        this.maxWrong = 6;
+    }
+
+
+
+    public boolean guess(String letter) {
+        if (isWon() || isLost() || letter == null) {
+            return false;
+        }
+
+        letter = letter.toLowerCase();
+
+        if (!letter.matches("[a-z]")) {
+            return false;
+        }
+
+        if (guessedLetters.contains(letter)) {
+            return false;
+        }
+
+        guessedLetters.add(letter);
+        //
+
+        if (secretWord.contains(letter)) {
+            return true;
+        } else {
+            wrongCount++;
+            return false;
+        }
+    }
+
+    public String getMaskedWord() {
+        String masked = "";
+        for (int i=0; i < secretWord.length(); i++) {
+            String letter = String.valueOf(secretWord.charAt(i));
+            //^java allowed me to tab this in ^
+            if (guessedLetters.contains(letter)){
+                masked += letter;
+            } else {
+                masked += "_";
+            }
+            if (i < secretWord.length() - 1) {
+                masked += " ";
+            }
+        }
+        return masked;
+    }
+    public boolean isWon() {
+        for (int i = 0; i < secretWord.length(); i++) {
+            String letter = String.valueOf(secretWord.charAt(i));
+            if (!guessedLetters.contains(letter)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean isLost() {
+        return wrongCount >= maxWrong;
+    }
+
+    public String getSecretWord() {
+        return secretWord;
+    }
+    public ArrayList<String> getGuessedLetters() {
+        return new ArrayList<>(guessedLetters);
+    }
+    public int getWrongCount() {
+        return wrongCount;
+    }
+    public int getMaxWrong() {
+        return maxWrong;
+    }
+}
+
+
+
