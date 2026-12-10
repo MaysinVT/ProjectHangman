@@ -1,0 +1,89 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        WordBank bank = new WordBank();
+        bank.addWord("banana");
+        bank.addWord("apple");
+        bank.addWord("whale");
+        bank.addWord("shark");
+        bank.addWord("axolotl");
+        bank.addWord("capybara");
+        bank.addWord("computer");
+        bank.addWord("lebron");
+
+        String chosenWord = bank.getWord(0);
+        HangmanGame game = new HangmanGame(chosenWord);
+
+        System.out.println("Welcome to Hangman!");
+
+        while (!game.isWon() && !game.isLost()) {
+            printGallows(game.getWrongCount());
+            System.out.println("Word: " + game.getMaskedWord());
+            System.out.println("Wrong guesses: " + game.getWrongCount());
+            System.out.println("Guessed: " + game.getGuessedLetters());
+
+            System.out.println("Guess a letter: ");
+            String input = scanner.nextLine().toLowerCase();
+
+            if (input.length() !=1 || !input.matches("[a-z]")){
+                System.out.println("Invalid input!");
+            } else if (game.getGuessedLetters().contains(input)) {
+                System.out.println("You've already guessed that!");
+            } else if  (game.guess(input)) {
+                System.out.println("Guessed!");
+            } else {
+                System.out.println("Wrong Guess!");
+            }
+        }
+
+        printGallows(game.getWrongCount());
+        System.out.println("Word: " +game.getMaskedWord());
+        System.out.println("Wrong guesses: " + game.getWrongCount() + " of " + game.getMaxWrong());
+        System.out.println("Guessed: " + game.getGuessedLetters());
+
+        if (game.isWon()) {
+            System.out.println("Congratulations! You won! The word was: " +  game.getSecretWord());
+        } else {
+            System.out.println("You lost! The word was: " + game.getSecretWord());
+        }
+
+        scanner.close();
+    }
+
+    public static void printGallows(int wrong) {
+        System.out.println("  +---+");
+        System.out.println("  |   |");
+        if (wrong >= 1) {
+            System.out.println("  0   |");
+        } else {
+            System.out.println("      |");
+        }
+
+
+        if (wrong == 2) {
+            System.out.println("  |   |");
+        } else if (wrong == 3) {
+            System.out.println(" \\|   |");
+        } else if (wrong >=4) {
+            System.out.println(" \\|/  |");
+        } else {
+            System.out.println("      |");
+        }
+
+        if (wrong == 5) {
+            System.out.println(" /    |");
+        } else if (wrong >= 6) {
+            System.out.println(" / \\  |");
+        } else {
+            System.out.println("      |");
+        }
+
+        System.out.println("      |");
+        System.out.println("=========");
+
+    }
+}
+//the gallows took the most amount of trouble shooting
