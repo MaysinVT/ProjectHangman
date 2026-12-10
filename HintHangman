@@ -1,0 +1,62 @@
+import java.util.ArrayList;
+
+public class HintHangmanGame extends HangmanGame {
+
+
+    public HintHangmanGame(String secretWord) {
+        super(secretWord);
+    }
+
+    @Override
+    public boolean guess(String letter) {
+        if (letter == null){
+            return false;
+        }
+        return super.guess(letter.toLowerCase());
+
+    }
+
+    public boolean isPossibleWord(String word) {
+        if (word == null || !word.matches("[a-zA-Z]+")) {
+            return false;
+        }
+//isPossibleWords checks whether a word could still be a secret word
+
+
+        word = word.toLowerCase();
+        String secret = getSecretWord();
+        ArrayList<String> guessed = getGuessedLetters();
+
+
+        if (word.length() != secret.length()) {
+            return false;
+        }
+
+
+        for (String letter: guessed) {
+            if (!secret.contains(letter) && word.contains(letter)) {
+                return false;
+            }
+        }
+
+        for (int i = 0; i < secret.length(); i++) {
+            String secretChar = String.valueOf(secret.charAt(i));
+            String wordChar = String.valueOf(word.charAt(i));
+
+
+            if (guessed.contains(secretChar)) {
+                if (!wordChar.equals(secretChar)) {
+                    return false;
+                }
+            } else {
+                if (guessed.contains(wordChar)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+
+    }
+
+}
